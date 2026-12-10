@@ -1,0 +1,32 @@
+{
+  "profile": "fintech-treasury",
+  "description": "High-assurance profile for payment operations, custody signers, and treasury agents. Enforces numeric caps, raw EVM calldata inspection, mandatory Ed25519 human Step-Up approval above threshold, and strict taint isolation.",
+  "default_decision": "BLOCK",
+  "allow_tools": [
+    "balance_lookup",
+    "ledger_reconcile_read",
+    "invoice_preview"
+  ],
+  "capped_tools": {
+    "refund_order": {
+      "max_amount_cents": 100000,
+      "require_step_up_above_cents": 25000,
+      "forbid_when_session_tainted": true
+    },
+    "evm_sign_transfer": {
+      "decode_raw_calldata": true,
+      "block_unlimited_erc20_approve": true,
+      "block_set_approval_for_all": true,
+      "require_step_up": true
+    }
+  },
+  "session_taint": {
+    "taint_on_external_read": true,
+    "block_financial_sinks_when_tainted": true
+  },
+  "secret_redactor": {
+    "enabled": true,
+    "replacement": "[REDACTED_BY_TEYGU_SHIELD]"
+  },
+  "audit_receipts": "Ed25519+ML-DSA-65"
+}

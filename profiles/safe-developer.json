@@ -1,0 +1,33 @@
+{
+  "profile": "safe-developer",
+  "description": "Balanced developer profile for Claude Desktop, Cursor, Windsurf, and Antigravity. Allows workspace reads and scoped edits while blocking destructive shell patterns, secret exfiltration, and tainted external writes.",
+  "default_decision": "BLOCK",
+  "allow_tools": [
+    "read_file",
+    "list_directory",
+    "search_files",
+    "edit_workspace_file",
+    "run_unit_tests"
+  ],
+  "step_up_required_tools": [
+    "git_push_main",
+    "deploy_release",
+    "rotate_secret"
+  ],
+  "blocked_argument_patterns": [
+    "rm -rf /",
+    "DROP TABLE",
+    "curl .*\\|.*sh",
+    "~/.ssh/",
+    ".env"
+  ],
+  "session_taint": {
+    "taint_on_external_read": true,
+    "block_network_and_exec_when_tainted": true
+  },
+  "secret_redactor": {
+    "enabled": true,
+    "replacement": "[REDACTED_BY_TEYGU_SHIELD]"
+  },
+  "audit_receipts": "Ed25519+ML-DSA-65"
+}

@@ -1,0 +1,30 @@
+{
+  "profile": "strict-readonly",
+  "description": "Blocks every state-mutating, filesystem-write, shell, network-egress, and fund-transfer tool call. Allows read-only inspection only.",
+  "default_decision": "BLOCK",
+  "allow_tools": [
+    "read_file",
+    "list_directory",
+    "search_files",
+    "get_order_status",
+    "query_readonly"
+  ],
+  "deny_tools": [
+    "write_file",
+    "delete_file",
+    "run_command",
+    "execute_sql",
+    "http_post",
+    "refund_order",
+    "sign_transaction"
+  ],
+  "session_taint": {
+    "taint_on_external_read": true,
+    "block_mutating_tools_when_tainted": true
+  },
+  "secret_redactor": {
+    "enabled": true,
+    "replacement": "[REDACTED_BY_TEYGU_SHIELD]"
+  },
+  "audit_receipts": "Ed25519+ML-DSA-65"
+}
