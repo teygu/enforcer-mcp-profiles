@@ -1,0 +1,38 @@
+{
+  "profile": "autonomous-robotics",
+  "description": "Execution boundary for AI-driven robotics, humanoid actuators, and remote teleoperation links. Enforces torque/velocity caps, camera or sensor taint isolation, mandatory Ed25519 human Step-Up co-signature in human-proximity zones, and single-use X25519 + NIST FIPS 203 ML-KEM-768 remote command envelopes.",
+  "default_decision": "BLOCK",
+  "allow_tools": [
+    "telemetry_read",
+    "battery_status",
+    "pose_read"
+  ],
+  "capped_tools": {
+    "robotics.teleop_actuate": {
+      "max_torque_percent": 40,
+      "require_step_up_above_percent": 40,
+      "forbid_when_session_tainted": true
+    },
+    "robotics.zone_override": {
+      "require_step_up": true,
+      "forbid_when_session_tainted": true
+    },
+    "robotics.firmware_push": {
+      "require_signed_release_merkle": true,
+      "require_step_up": true
+    }
+  },
+  "remote_transport": {
+    "require_single_use_envelope": true,
+    "cipher_suite": "X25519+ML-KEM-768+ChaCha20-Poly1305"
+  },
+  "session_taint": {
+    "taint_on_external_sensor_or_untrusted_prompt": true,
+    "block_physical_actuation_when_tainted": true
+  },
+  "secret_redactor": {
+    "enabled": true,
+    "replacement": "[REDACTED_BY_TEYGU_SHIELD]"
+  },
+  "audit_receipts": "Ed25519+ML-DSA-65"
+}

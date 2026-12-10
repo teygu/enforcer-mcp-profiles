@@ -77,7 +77,8 @@ teygu-enforcer step-up-sign \
 - [`profiles/strict-readonly.json`](./profiles/strict-readonly.json): Read-only inspection only; blocks all mutations, shell commands, and fund transfers.
 - [`profiles/safe-developer.json`](./profiles/safe-developer.json): Scoped workspace access with destructive command filters, taint isolation, and `[REDACTED_BY_TEYGU_SHIELD]` output scrubbing.
 - [`profiles/fintech-treasury.json`](./profiles/fintech-treasury.json): Numeric caps, raw EVM calldata inspection, mandatory Step-Up human co-signature above threshold, and tainted-session financial sink blocking.
-- [`vectors/synthetic-mcp-attacks.json`](./vectors/synthetic-mcp-attacks.json): Six synthetic attack and control payloads covering prompt-injected refunds, hidden ERC-20 `approve` delegation, SQL injection, polyglot image uploads, and single-use envelope replay.
+- [`profiles/autonomous-robotics.json`](./profiles/autonomous-robotics.json): Reference execution boundary for AI-driven robotics and remote teleoperation (`robotics.teleop_actuate`), enforcing torque caps (`<= 40%`), sensor/camera taint isolation, human Step-Up co-signature, and single-use `X25519 + NIST FIPS 203 ML-KEM-768` remote command envelopes.
+- [`vectors/synthetic-mcp-attacks.json`](./vectors/synthetic-mcp-attacks.json): Seven synthetic attack and control payloads covering prompt-injected refunds, hidden ERC-20 `approve` delegation, SQL injection, polyglot image uploads, single-use envelope replay, and tainted robotic torque overrides.
 
 ## License
 
