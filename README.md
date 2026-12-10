@@ -21,7 +21,7 @@ node verification/verify_release_signature.mjs
 Expected output:
 
 ```text
-OK: Ed25519 signature verified (application=teygu-enforcer, version=2.1.0, release_id=2026120604, files=6).
+OK: Ed25519 signature verified (application=teygu-enforcer, version=2.1.0, release_id=2026121009, files=6).
 ```
 
 ### Verify Your Downloaded Binary SHA-256 Digest
@@ -38,11 +38,11 @@ Compare your downloaded archive against `verification/release-index.json`:
   Get-FileHash .\teygu-enforcer-windows-x86_64.zip -Algorithm SHA256
   ```
 
-| Archive (`v2.1.0`, `release_id: 2026120604`) | Bytes | Expected SHA-256 |
+| Archive (`v2.1.0`, `release_id: 2026121009`) | Bytes | Expected SHA-256 |
 | --- | ---: | --- |
-| `teygu-enforcer-macos-arm64.tar.gz` | `2,956,210` | `22dc9da030d79b029b5e3baa2961e3d80d32ae3e01064144edb1f2c751e73da1` |
-| `teygu-enforcer-linux-x86_64.tar.gz` | `3,315,475` | `96c5fdc629651c352610a791ec7ad489ad01247aedb92d446667d0a763fbca22` |
-| `teygu-enforcer-windows-x86_64.zip` | `3,242,406` | `3c9b2a5dd85d66a911bd98e56034b14c6d57b3f2719b7fbe9fdc5aed2261801b` |
+| `teygu-enforcer-macos-arm64.tar.gz` | `2,964,922` | `98ed8597ef51332ebd97469a781a134391926d9d38b35f750df124ffacf62e99` |
+| `teygu-enforcer-linux-x86_64.tar.gz` | `3,327,049` | `a9f58992ff89f670cd131b1869c6dfd4ea013ca16cc7bff299bc61f18baa5659` |
+| `teygu-enforcer-windows-x86_64.zip` | `3,253,454` | `88f7522a945f3de43ab08ca240f9cc58af783865f85e84ae6ea675925cd4221e` |
 
 ## 2. Quickstart: Wrap Any MCP Server in One Command
 
