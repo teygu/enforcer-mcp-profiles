@@ -82,4 +82,6 @@ teygu-enforcer step-up-sign \
 
 ## License
 
-Apache License 2.0 (see [`LICENSE`](./LICENSE)).
+The reference profiles, synthetic test vectors, and verification scripts in this repository are licensed under the Apache License 2.0 (see [`LICENSE`](./LICENSE)).
+
+**Proprietary Binaries:** The downloadable `teygu-enforcer` binary packages distributed via the TEYGU Enforcer Download Portal are closed-source proprietary commercial software owned by TEYGU Security Research. All Rights Reserved.
