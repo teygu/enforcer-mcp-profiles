@@ -6,11 +6,11 @@ If you want to try TEYGU without a pilot, start with the [14 browser checks](htt
 
 ## Verify a pilot download
 
-Release **2026122007** · Enforcer **2.1.0**
+Release **2026122018** · Enforcer **2.1.0**
 
 | File | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `teygu-enforcer-linux-x86_64.tar.gz` | 5,085,303 | `7d878586a24bea82292f7bf3d090e065f24a7058ddc2c391fa96622e235c4e2a` |
+| `teygu-enforcer-linux-x86_64.tar.gz` | 8,202,059 | `85311f874ddb31afafa1b65b638cee4541a84387d1d2904e69d93185fdbe5e72` |
 
 Confirm the publisher key against your independent copy before trusting this checkout. The [public key](verification/publisher.pub) for this release is `11a42d3390dae6209c0b4ad39bfbd3bcb8289609bf099329c0a23c08659a8bc2`.
 
@@ -23,8 +23,10 @@ node verification/verify_release_signature.mjs
 Expected output
 
 ```text
-OK: Ed25519 signature verified (application=teygu-enforcer, version=2.1.0, release_id=2026122007, files=3).
+OK: Ed25519 signature verified (application=teygu-enforcer, version=2.1.0, release_id=2026122018, files=3).
 ```
+
+The archive contains `teygu-enforcer`, `teygu-settlement`, `KURULUM-TR.txt` and `README.txt`. Run `./teygu-settlement --help` for the separate pilot tool. The [payment report](https://teygu.com/en/validation) and [Türkçe sonuçlar](https://teygu.com/dogrulama) describe the one-hour synthetic test. The offline demo runs its own five scenarios.
 
 The index lists one archive and two guides. The verifier checks the signed index. Check the downloaded file separately before extracting it.
 
@@ -57,4 +59,4 @@ The examples describe policies. Use your installed release to generate and valid
 
 ## License
 
-The profiles, vectors and verification scripts are available under the [Apache License 2.0](LICENSE). The Enforcer binary is proprietary software distributed under a separate commercial license.
+The profiles, vectors and verification scripts are available under the [Apache License 2.0](LICENSE). The Enforcer pilot package is proprietary software distributed under a separate commercial license.
