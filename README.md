@@ -6,11 +6,11 @@ If you want to try TEYGU without a pilot, start with the [14 browser checks](htt
 
 ## Verify a pilot download
 
-Release **2026122018** · Enforcer **2.1.0**
+Release **2026122101** · Enforcer **2.1.0**
 
 | File | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `teygu-enforcer-linux-x86_64.tar.gz` | 8,202,059 | `85311f874ddb31afafa1b65b638cee4541a84387d1d2904e69d93185fdbe5e72` |
+| `teygu-enforcer-linux-x86_64.tar.gz` | 8,232,830 | `0d816c94cecd32ed9c7b53eb1ce1882399dbf073d0b1c3fd2474ede57a46e7fd` |
 
 Confirm the publisher key against your independent copy before trusting this checkout. The [public key](verification/publisher.pub) for this release is `11a42d3390dae6209c0b4ad39bfbd3bcb8289609bf099329c0a23c08659a8bc2`.
 
@@ -23,7 +23,7 @@ node verification/verify_release_signature.mjs
 Expected output
 
 ```text
-OK: Ed25519 signature verified (application=teygu-enforcer, version=2.1.0, release_id=2026122018, files=3).
+OK: Ed25519 signature verified (application=teygu-enforcer, version=2.1.0, release_id=2026122101, files=3).
 ```
 
 The archive contains `teygu-enforcer`, `teygu-settlement`, `KURULUM-TR.txt` and `README.txt`. Run `./teygu-settlement --help` for the separate pilot tool. The [payment report](https://teygu.com/en/validation) and [Türkçe sonuçlar](https://teygu.com/dogrulama) describe the one-hour synthetic test. The offline demo runs its own five scenarios.
@@ -35,6 +35,12 @@ sha256sum teygu-enforcer-linux-x86_64.tar.gz
 ```
 
 Compare the result with the archive entry in the verified index. Stop if the key, signature or digest differs.
+
+## Upgrade to 2026122101
+
+Update gateway nodes and the coordinator together. Match the signed release ID and archive digest, since the version string is still 2.1.0. Run `doctor --service serve` or `doctor --service gateway` for the installed command. The wrapper accepts one JSON-RPC request per line and passes only explicitly selected environment variables. Bind each credential alias to a single origin. Use a separate state directory for each trust boundary.
+
+Review each recipient in `payment.items` for ISO 20022 batches. Retrieve a specific order with `GET /enforcer/v1/holds/{hold_id}`. For an interrupted settlement, confirm the posting status independently before considering offline reconciliation. This command requires new signed claim evidence. It never resubmits a payment.
 
 ## Start an isolated pilot
 
